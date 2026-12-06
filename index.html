@@ -354,6 +354,68 @@ textarea.in{border-radius:22px}
 .gsetup{text-align:left;background:#151a30;border:1px solid #ffffff14;border-radius:18px;padding:16px 18px;font-size:13.5px;line-height:1.7;color:#c9d0e8}
 .gsetup b{color:#f7bad3}.gsetup code{background:#1e2442;padding:1px 6px;border-radius:6px;font-size:12.5px}
 .gfoot{margin-top:22px;color:#8f98b8;font-size:12.5px}
+/* DESKTOP LAYOUT */
+@media (min-width:900px){
+body{max-width:none!important;margin:0!important;padding:0 0 48px 240px!important}
+#app{max-width:1000px;margin:0 auto;padding:0 28px}
+.top.solid{padding:18px 0 12px!important;top:0}
+.top{padding-left:0;padding-right:0}
+.page{padding:6px 0}
+.nav{position:fixed!important;left:0!important;top:0!important;bottom:0!important;transform:none!important;width:240px!important;max-width:none!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:4px;padding:26px 14px!important;border-radius:0!important;border:0!important;border-right:1px solid var(--line,#ffffff1f)!important;background:var(--ink)!important;box-shadow:none!important}
+.nav::before{content:"Senpai Shelf";font-weight:800;font-size:22px;padding:4px 14px 24px;color:var(--txt)}
+.nav button{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;width:100%;font-size:15px!important;padding:12px 16px!important;border-radius:14px!important;cursor:pointer}
+.nav button:hover{background:#ffffff0f}
+.nav button.on:not(.add){background:var(--ink3)!important}
+.nav .add{order:-1;width:100%!important;height:48px!important;margin:0 0 14px!important;border-radius:14px!important;font-size:22px!important;justify-content:center!important;box-shadow:none!important}
+.nav .add::after{content:"Add title";font-size:15px;font-weight:700;margin-left:10px}
+.hero{height:min(58vh,500px);border-radius:24px;margin-top:8px}
+.stxt h2{font-size:42px}
+.stxt{left:36px;right:36px;bottom:50px}
+.pc{flex:0 0 150px}.wc{flex:0 0 300px}
+.row{padding:0 0 8px;scrollbar-width:thin!important}
+.row::-webkit-scrollbar{display:block;height:6px}.row::-webkit-scrollbar-thumb{background:#ffffff2a;border-radius:3px}
+.sec{padding:30px 0 14px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:24px 16px!important}
+.apps{grid-template-columns:repeat(6,1fr)!important;gap:26px 12px!important}
+.stat{gap:16px}
+.feed{max-width:640px;margin:0 auto}
+.pc,.wc,.app,.slide,.f,.btn,.big{cursor:pointer}
+.pc:hover{transform:translateY(-4px)}
+.ov{align-items:center!important;padding:24px}
+.sheet{max-width:580px!important;max-height:88vh!important;border-radius:24px!important;border:1px solid #ffffff1a!important;padding-bottom:24px}
+.sb{display:none}
+.sv{border-radius:22px;max-height:92vh;margin:4vh auto}
+.toast{bottom:32px;left:calc(50% + 120px)}
+}
+@media (min-width:1500px){#app{max-width:1180px}.pc{flex:0 0 164px}.grid{grid-template-columns:repeat(auto-fill,minmax(164px,1fr))!important}}
+/* END DESKTOP */
+
+#chat{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:var(--ink,#0d1020);color:var(--txt,#eef1fa);font-family:inherit;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#chat[hidden]{display:none}
+#chat button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ch-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff12}
+.ch-h b{font-size:18px;font-weight:900}.ch-h .x{font-size:22px;padding:4px 10px}
+.ch-av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--ink3,#1e2442);display:grid;place-items:center;font-weight:900;flex:none;box-shadow:0 0 0 2px var(--pink,#f7bad3)}.ch-av img{width:100%;height:100%;object-fit:cover}
+.ch-s{margin:10px 14px;padding:12px 14px;border-radius:14px;border:1px solid #ffffff14;background:var(--ink2,#151a30);color:inherit;font:inherit;outline:0;width:calc(100% - 28px)}
+.ch-l{flex:1;overflow-y:auto}
+.ch-r{display:flex;align-items:center;gap:12px;padding:10px 14px;width:100%;text-align:left}
+.ch-r div{flex:1;min-width:0}.ch-r b{display:block}.ch-r small{display:block;color:var(--mut,#8f98b8);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch-e{text-align:center;color:var(--mut,#8f98b8);padding:40px 20px;line-height:1.6}
+.ch-m{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.ch-b{max-width:78%;padding:9px 12px;border-radius:18px;background:var(--ink2,#151a30);word-break:break-word;align-self:flex-start;line-height:1.4}
+.ch-b.me{align-self:flex-end;background:var(--grad,linear-gradient(135deg,#a9d6f5,#f7bad3));color:#0d1020}
+.ch-b.st{background:none;font-size:46px;padding:0;line-height:1.2}
+.ch-b img{max-width:100%;border-radius:12px;display:block}.ch-b audio{max-width:100%;height:38px}
+.ch-c{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid #ffffff12}
+.ch-c input[type=text]{flex:1;min-width:0;padding:11px 14px;border-radius:22px;border:1px solid #ffffff14;background:var(--ink2,#151a30);color:inherit;font:inherit;outline:0}
+.ch-c button{width:42px;height:42px;border-radius:50%;font-size:21px;flex:none}
+.ch-c .go{background:var(--grad,linear-gradient(135deg,#a9d6f5,#f7bad3));color:#0d1020;font-weight:900}
+.ch-c .rec{background:#e5484d;color:#fff}
+.ch-p{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 10px;max-height:34vh;overflow-y:auto;border-top:1px solid #ffffff12}
+.ch-p button{padding:8px 2px;font-size:26px;border-radius:12px;word-break:break-all}.ch-p button.t{font-size:12px;font-weight:700;grid-column:span 2;background:var(--ink2,#151a30)}
+.ch-n{color:#ff8fa3;font-size:13px;text-align:center;padding:4px;min-height:4px}
+#ustep input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #ffffff22;background:#151a30;color:#eef1fa;font:inherit;font-size:16px;outline:0;margin-bottom:12px;text-align:center}
+#ustep input:focus{border-color:#a9d6f5}
 </style></head><body>
 <div id="bg"></div><div id="app"></div><div id="layer"></div>
 
@@ -365,8 +427,9 @@ textarea.in{border-radius:22px}
 <button id="gbtn" class="gbtn" type="button">
 <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
 <span id="gtxt">Continue with Google</span></button>
+<div id="ustep" hidden><p style="margin-top:0">Apna <b style="color:#f7bad3">username</b> chuno. Doosre log isi se tumhe dhundhenge aur chat karenge.</p><input id="uin" type="text" placeholder="username" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false"><button id="ubtn" class="gbtn" type="button" style="justify-content:center">Continue</button></div>
 <div id="gerr" class="gerr"></div>
-<div class="gfoot">Tumhara data sirf isi device par save hota hai.</div>
+<div class="gfoot">Tumhari anime list sirf isi device par save hoti hai.</div>
 </div></div>
 <script type="text/plain" id="appjs">
 const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -447,7 +510,7 @@ const wc=i=>`<button class="wc" data-id="${i.id}"><div class="im"><img src="${im
 const row=(t,list,fn,go)=>list.length?`<div class="sec"><h3>${t}</h3>${go?`<button data-act="go" data-v="${go}">See all</button>`:""}</div><div class="row">${list.map(fn).join("")}</div>`:"";
 const ic={home:'<path d="M4 11l8-7 8 7v9H4z"/>',lib:'<rect x="4" y="4" width="6" height="16" rx="1.5"/><rect x="13" y="4" width="7" height="16" rx="1.5"/>',you:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const nav=()=>{const b=(v,l,i)=>`<button data-act="go" data-v="${v}" class="${view==v?"on":""}"><svg class="i" viewBox="0 0 24 24">${i}</svg>${l}</button>`;return`<nav class="nav">${b("home","Home",ic.home)}${b("lib","Library",ic.lib)}<button class="add" data-act="new" aria-label="Add title">+</button>${b("apps","Apps",'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>')}${b("prof","Profile",ic.you)}</nav>`};
-const brand=s=>`<div class="top solid"><div class="logo">S</div><div class="brand">Senpai <i>Shelf</i></div><button class="ib" data-act="search" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>`;
+const brand=s=>`<div class="top solid"><div class="logo">S</div><div class="brand">Senpai <i>Shelf</i></div><button class="ib" data-act="chat" aria-label="Chat"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button><button class="ib" style="margin-left:0" data-act="search" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></div>`;
 const HF=[["all","All"],["watching","Watching"],["plan","Plan to watch"],["done","Finished"],["top","Top rated"],["fav","Favourites"]];let hf="all";
 function homeList(){let l=main();if(hf=="top")l=l.filter(i=>i.rating>=4).sort((a,b)=>b.rating-a.rating);else if(hf=="fav")l=l.filter(i=>i.fav);else if(hf!="all")l=l.filter(i=>i.status==hf);return l}
 const ytc=i=>`<article class="yt" data-id="${i.id}"><div class="yim"><img src="${img(i,1)}" alt="" loading="lazy" decoding="async">${i.status=="watching"?'<i class="yprog"></i>':""}<span class="ybadge">${i.rating?"★ "+i.rating:ST[i.status]}</span></div><div class="yin"><div class="yav"><img src="${img(i)}" alt="" loading="lazy" decoding="async"></div><div class="ytx"><h4>${esc(i.name)}</h4><p>${[i.tag,i.year,ST[i.status]].filter(Boolean).map(esc).join(" • ")}</p></div><button class="ym" data-act="watch" data-id="${i.id}" aria-label="Watch options"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button></div></article>`;
@@ -510,7 +573,7 @@ function showStory(){clearTimeout(sv.t);const i=sv.l[sv.idx];if(!i){closeStory()
  $("#layer").innerHTML=`<div class="sv" data-act="svtap"><img src="${img(i)}" alt=""><div class="svshade"></div><div class="svbars">${sv.l.map((_,n)=>`<i class="${n<sv.idx?"done":n==sv.idx?"run":""}"></i>`).join("")}</div><div class="svtop">${av()}<b>${esc(i.name)}</b><button data-act="svx" aria-label="Close" style="margin-left:auto;font-size:24px;padding:4px 8px">✕</button></div><div class="svb">${meta(i)}<div class="btns"><button class="btn pri" data-act="svwatch" data-id="${i.id}">${kd(i)=="anime"?"Watch now":"Read now"}</button><button class="btn" data-act="svopen" data-id="${i.id}">Details</button></div></div></div>`;
  sv.t=setTimeout(()=>{if(document.querySelector(".sv")){sv.idx++;showStory()}},4500)}
 function burst(m){m.insertAdjacentHTML("beforeend",`<svg class="burst" viewBox="0 0 24 24">${I.heart}</svg>`);setTimeout(()=>m.querySelector(".burst")?.remove(),800)}
-function settingsSheet(){sheet(`<div class="sh"><h2>Settings</h2><div class="lab">Background</div><div class="grp"><label class="big" style="cursor:pointer">Background photo<input type="file" accept="image/*" data-bg hidden></label><button class="big" data-act="resetbg">Reset background</button></div><div class="lab">Photo dullness <b id="dv">${theme.dull}%</b></div><input type="range" class="rng" id="dull" min="0" max="90" value="${theme.dull}"><div class="lab">Account</div><div class="grp"><div class="big" style="cursor:default">${esc((window.__USER&&(window.__USER.email||window.__USER.name))||"Signed in")}</div><button class="big" data-act="signout" style="color:#ff8fa3">Sign out</button></div><div class="lab">Backup</div><div class="grp"><button class="big" data-act="export">Export backup</button><label class="big" style="cursor:pointer">Import backup<input type="file" accept="application/json" data-imp hidden></label><button class="big" data-act="reset" style="color:#ff8fa3">Reset to demo titles</button></div></div>`)}
+function settingsSheet(){sheet(`<div class="sh"><h2>Settings</h2><div class="lab">Background</div><div class="grp"><label class="big" style="cursor:pointer">Background photo<input type="file" accept="image/*" data-bg hidden></label><button class="big" data-act="resetbg">Reset background</button></div><div class="lab">Photo dullness <b id="dv">${theme.dull}%</b></div><input type="range" class="rng" id="dull" min="0" max="90" value="${theme.dull}"><div class="lab">Account</div><div class="grp"><div class="big" style="cursor:default">${esc((window.__USER&&(window.__USER.username?"@"+window.__USER.username:(window.__USER.email||window.__USER.name)))||"Signed in")}</div><button class="big" data-act="signout" style="color:#ff8fa3">Sign out</button></div><div class="lab">Backup</div><div class="grp"><button class="big" data-act="export">Export backup</button><label class="big" style="cursor:pointer">Import backup<input type="file" accept="application/json" data-imp hidden></label><button class="big" data-act="reset" style="color:#ff8fa3">Reset to demo titles</button></div></div>`)}
 function profForm(){pdraft={...prof};sheet(`<div class="sh"><h2>Edit profile</h2><label class="avup" id="avp"><input type="file" accept="image/*" data-av>${pdraft.avatar?`<img src="${pdraft.avatar}" alt="">`:`<span>Add photo</span>`}</label><div class="lab">Name</div><input class="in" id="pn" value="${esc(pdraft.name)}"><div class="lab">Bio</div><input class="in" id="pb" value="${esc(pdraft.bio)}" placeholder="Your anime mood"><div class="act"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="saveprof">Save</button></div></div>`)}
 function appSheet(){sheet(`<div class="sh"><h2>Add an app</h2><div class="lab">Pick one</div><div class="apps">${CAT.map((c,n)=>`<button class="app" data-act="pickapp" data-v="${n}">${logo(c[0],c[2],c[4],c[5])}<b>${c[0]}</b></button>`).join("")}</div><div class="lab">Or add your own</div><input class="in" id="an" placeholder="App name"><input class="in" id="au" placeholder="Link, e.g. t.me/yourchannel" style="margin-top:8px"><div class="act"><button class="btn pri" data-act="saveapp">Add app</button></div></div>`)}
 function pack(f,w){return new Promise(res=>{const r=new FileReader;r.onload=()=>{const m=new Image;m.onload=()=>{const s=Math.min(1,w/m.width),c=document.createElement("canvas");c.width=m.width*s;c.height=m.height*s;c.getContext("2d").drawImage(m,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82))};m.onerror=()=>res(r.result);m.src=r.result};r.readAsDataURL(f)})}
@@ -576,6 +639,7 @@ document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){con
   else if(act=="theme"){theme.g=d.v;saveT();applyTheme();render()}
   else if(act=="resetbg"){theme.bg="";saveBg();applyTheme();render();toast("Background reset")}
   else if(act=="settings"){settingsSheet()}
+  else if(act=="chat"){window.__openChat?window.__openChat():toast("Chat abhi setup nahi hai")}
   else if(act=="signout"){window.__signOut&&window.__signOut()}
   else if(act=="hl"){kf=d.v;flt="all";view="lib";close();render();scrollTo(0,0)}
   else if(act=="shareprof"){const t=`${prof.name} on Senpai Shelf: ${main().filter(i=>i.status=="done").length} watched`;if(navigator.share)navigator.share({title:"Senpai Shelf",text:t}).catch(()=>{});else{navigator.clipboard?.writeText(t);toast("Copied to clipboard")}}
@@ -586,9 +650,7 @@ document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){con
 applyTheme();render();
 </script>
 <script type="module">
-/* ============ FIREBASE CONFIG ============
-   Firebase Console > Project settings > Your apps > Web app > "firebaseConfig"
-   se values copy karke yahan paste karo. */
+/* ============ FIREBASE CONFIG ============ */
 const firebaseConfig = {
   apiKey: "AIzaSyBCUlZr9iN5C3KyRwPnm0_iX0Rdz1u4r_c",
   authDomain: "senpai-84c1c.firebaseapp.com",
@@ -602,38 +664,167 @@ const firebaseConfig = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect, GoogleAuthProvider, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, query, where, orderBy, limitToLast, limit, startAt, endAt, onSnapshot, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const gate = document.getElementById("gate"), btn = document.getElementById("gbtn"),
       txt = document.getElementById("gtxt"), err = document.getElementById("gerr"),
       setup = document.getElementById("gsetup");
 let started = false;
+const E = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-function startApp(user){
+function startApp(user, p){
   if(started) return; started = true;
   window.__UID = user.uid;
-  window.__USER = { name: user.displayName || "", email: user.email || "", photo: user.photoURL || "" };
+  window.__USER = { name: (p && p.username) || user.displayName || "", username: (p && p.username) || "", email: user.email || "", photo: user.photoURL || "" };
   const s = document.createElement("script");
   s.textContent = document.getElementById("appjs").textContent;
   document.body.appendChild(s);
   gate.hidden = true;
 }
 
+/* ---------- username ---------- */
+function askUsername(db, user){
+  return new Promise(res => {
+    const box = document.getElementById("ustep"), inp = document.getElementById("uin"), ub = document.getElementById("ubtn");
+    btn.hidden = true; box.hidden = false; gate.hidden = false; err.textContent = "";
+    ub.onclick = async () => {
+      const name = inp.value.trim().toLowerCase();
+      if(!/^[a-z0-9._]{3,20}$/.test(name)){ err.textContent = "3-20 characters: a-z, 0-9, . aur _ hi chalenge."; return; }
+      ub.disabled = true; err.textContent = "";
+      const data = { username: name, name: user.displayName || name, photo: user.photoURL || "", created: Date.now() };
+      try{
+        await runTransaction(db, async t => {
+          const r = doc(db, "usernames", name);
+          if((await t.get(r)).exists()) throw new Error("taken");
+          t.set(r, { uid: user.uid });
+          t.set(doc(db, "users", user.uid), data);
+        });
+        box.hidden = true; res(data);
+      }catch(e){
+        err.textContent = e.message === "taken" ? "Yeh username le liya gaya hai. Doosra try karo." : "Save nahi hua (" + (e.code || e.message) + ").";
+        ub.disabled = false;
+      }
+    };
+  });
+}
+
+/* ---------- chat ---------- */
+const STK = ["😂","😍","🥺","😭","🔥","💀","🫶","👍","🎉","😎","🥰","😡","🤯","😴","🙏","💖","✨","🍜","⚔️","🌸"];
+const KAO = ["UwU","Baka!","Nani?!","Sugoi!","Kawaii~","Senpai!","(≧▽≦)","(ಥ﹏ಥ)","ヽ(♡‿♡)ノ","¯\\_(ツ)_/¯"];
+
+function initChat(db, me){
+  const root = document.createElement("div"); root.id = "chat"; root.hidden = true; document.body.appendChild(root);
+  let unsub = null, cur = null, rec = null, tmr = null;
+  const av = u => `<div class="ch-av">${u.photo ? `<img src="${E(u.photo)}" referrerpolicy="no-referrer" alt="">` : E((u.username || "?")[0].toUpperCase())}</div>`;
+  const cid = (a, b) => [a, b].sort().join("_");
+  const stop = () => { if(unsub){ unsub(); unsub = null; } };
+  const close = () => { stop(); if(rec) rec.stop(); root.hidden = true; root.innerHTML = ""; };
+  window.__openChat = () => { root.hidden = false; list(); };
+
+  function list(){
+    stop(); cur = null;
+    root.innerHTML = `<div class="ch-h"><button class="x" id="cx">✕</button><b>Messages</b></div><input class="ch-s" id="cs" placeholder="Username se dhundo" autocapitalize="none" autocomplete="off"><div class="ch-l" id="cl"></div>`;
+    root.querySelector("#cx").onclick = close;
+    const L = root.querySelector("#cl"), S = root.querySelector("#cs");
+    let chats = [], q = "";
+    const draw = () => {
+      if(q) return;
+      L.innerHTML = chats.length ? chats.map((c, i) => { const o = c.o; return `<button class="ch-r" data-i="${i}">${av(o)}<div><b>@${E(o.username)}</b><small>${E(c.last || "")}</small></div></button>`; }).join("") : `<div class="ch-e">Abhi koi chat nahi hai.<br>Upar username likh kar kisi ko dhundo aur baat shuru karo.</div>`;
+      L.querySelectorAll(".ch-r").forEach(b => b.onclick = () => room(chats[b.dataset.i].o));
+    };
+    unsub = onSnapshot(query(collection(db, "chats"), where("members", "array-contains", me.uid)), snap => {
+      chats = snap.docs.map(d => { const x = d.data(), ou = x.members.find(m => m !== me.uid); return { last: x.last, t: x.updatedAt || 0, o: { uid: ou, ...(x.info && x.info[ou] || { username: "user" }) } }; }).sort((a, b) => b.t - a.t);
+      draw();
+    }, () => { L.innerHTML = `<div class="ch-e">Chat load nahi hua. Firestore rules check karo.</div>`; });
+    let dt;
+    S.oninput = () => { clearTimeout(dt); dt = setTimeout(async () => {
+      q = S.value.trim().toLowerCase().replace(/^@/, ""); if(!q){ draw(); return; }
+      try{
+        const r = await getDocs(query(collection(db, "users"), orderBy("username"), startAt(q), endAt(q + "\uf8ff"), limit(10)));
+        const us = r.docs.map(d => ({ uid: d.id, ...d.data() })).filter(u => u.uid !== me.uid);
+        L.innerHTML = us.length ? us.map((u, i) => `<button class="ch-r" data-i="${i}">${av(u)}<div><b>@${E(u.username)}</b><small>${E(u.name || "")}</small></div></button>`).join("") : `<div class="ch-e">Koi user nahi mila.</div>`;
+        L.querySelectorAll(".ch-r").forEach(b => b.onclick = () => room(us[b.dataset.i]));
+      }catch(e){ L.innerHTML = `<div class="ch-e">Search nahi hua (${E(e.code || "error")}).</div>`; }
+    }, 300); };
+  }
+
+  function room(o){
+    stop(); cur = { ...o, cid: cid(me.uid, o.uid) };
+    root.innerHTML = `<div class="ch-h"><button class="x" id="cb">←</button>${av(o)}<b>@${E(o.username)}</b></div><div class="ch-m" id="cm"></div><div class="ch-n" id="cn"></div><div id="cp"></div><div class="ch-c"><button id="cst">😊</button><button id="cph">📷</button><input type="text" id="ct" placeholder="Message..." autocomplete="off"><button id="cmic">🎤</button><button class="go" id="cgo" hidden>➤</button></div><input type="file" id="cf" accept="image/*" hidden>`;
+    const M = root.querySelector("#cm"), T = root.querySelector("#ct"), N = root.querySelector("#cn"), P = root.querySelector("#cp"), GO = root.querySelector("#cgo"), MIC = root.querySelector("#cmic");
+    const note = t => { N.textContent = t; setTimeout(() => N.textContent === t && (N.textContent = ""), 3500); };
+    root.querySelector("#cb").onclick = list;
+    const bub = m => { const me_ = m.from === me.uid ? " me" : ""; let c = "";
+      if(m.type === "sticker") return `<div class="ch-b st${me_}">${E(m.text)}</div>`;
+      if(m.type === "img") c = `<img src="${m.data}" alt="">`; else if(m.type === "voice") c = `<audio controls preload="none" src="${m.data}"></audio>`; else c = E(m.text);
+      return `<div class="ch-b${me_}">${c}</div>`; };
+    unsub = onSnapshot(query(collection(db, "chats", cur.cid, "messages"), orderBy("ts"), limitToLast(100)), snap => {
+      snap.docChanges().forEach(c => { if(c.type === "added") M.insertAdjacentHTML("beforeend", bub(c.doc.data())); });
+      M.scrollTop = M.scrollHeight;
+    }, () => note("Messages load nahi hue. Rules check karo."));
+    async function send(m, last){
+      const ref = doc(db, "chats", cur.cid);
+      try{
+        await setDoc(ref, { members: [me.uid, cur.uid], info: { [me.uid]: { username: me.username, photo: me.photo || "" }, [cur.uid]: { username: cur.username, photo: cur.photo || "" } }, last, updatedAt: Date.now() }, { merge: true });
+        await addDoc(collection(ref, "messages"), { from: me.uid, ts: Date.now(), ...m });
+      }catch(e){ note("Send nahi hua (" + (e.code || "error") + ")"); }
+    }
+    const sendText = () => { const v = T.value.trim(); if(!v) return; T.value = ""; sync(); send({ type: "text", text: v }, v.slice(0, 40)); };
+    const sync = () => { const has = !!T.value.trim(); GO.hidden = !has; MIC.hidden = has; };
+    T.oninput = sync; T.onkeydown = e => { if(e.key === "Enter") sendText(); }; GO.onclick = sendText;
+    root.querySelector("#cst").onclick = () => {
+      if(P.innerHTML){ P.innerHTML = ""; return; }
+      P.innerHTML = `<div class="ch-p">${STK.map(s => `<button data-s="${s}">${s}</button>`).join("")}${KAO.map(s => `<button class="t" data-s="${E(s)}">${E(s)}</button>`).join("")}</div>`;
+      P.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = b.dataset.s; P.innerHTML = ""; send({ type: "sticker", text: s }, s); });
+    };
+    const F = root.querySelector("#cf");
+    root.querySelector("#cph").onclick = () => F.click();
+    F.onchange = () => { const f = F.files[0]; F.value = ""; if(!f) return;
+      const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => {
+        let out = ""; for(const [w, qu] of [[900, .7], [640, .55], [420, .5]]){
+          const s = Math.min(1, w / Math.max(im.width, im.height)), cv = document.createElement("canvas"); cv.width = im.width * s; cv.height = im.height * s;
+          cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); out = cv.toDataURL("image/jpeg", qu); if(out.length < 800000) break; }
+        if(out.length >= 900000) return note("Photo bahut badi hai.");
+        send({ type: "img", data: out }, "📷 Photo"); }; im.onerror = () => note("Yeh photo nahi khuli."); im.src = r.result; }; r.readAsDataURL(f); };
+    MIC.onclick = async () => {
+      if(rec){ rec.stop(); return; }
+      try{
+        const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mt = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+        const r = new MediaRecorder(st, mt ? { mimeType: mt, audioBitsPerSecond: 24000 } : {}), ch = [], t0 = Date.now();
+        r.ondataavailable = e => e.data.size && ch.push(e.data);
+        r.onstop = () => { st.getTracks().forEach(t => t.stop()); clearTimeout(tmr); rec = null; MIC.className = ""; MIC.textContent = "🎤";
+          if(!ch.length) return; const fr = new FileReader();
+          fr.onload = () => { if(fr.result.length > 900000) return note("Voice message bahut lamba hai."); send({ type: "voice", data: fr.result, dur: Math.round((Date.now() - t0) / 1000) }, "🎤 Voice message"); };
+          fr.readAsDataURL(new Blob(ch, { type: r.mimeType })); };
+        r.start(); rec = r; MIC.className = "rec"; MIC.textContent = "⏹"; note("Record ho raha hai... bhejne ke liye ⏹ dabao");
+        tmr = setTimeout(() => rec && rec.stop(), 60000);
+      }catch(e){ note("Mic ki permission do."); }
+    };
+  }
+}
+
+/* ---------- start ---------- */
 const configured = !/PASTE_/.test(firebaseConfig.apiKey + firebaseConfig.projectId + firebaseConfig.appId);
 if(!configured){
-  btn.hidden = true;
-  setup.hidden = false;
-  setup.innerHTML = "<b>Firebase setup baaki hai.</b><br>1. <code>console.firebase.google.com</code> par project banao.<br>2. Build &gt; Authentication &gt; Sign-in method &gt; <b>Google</b> enable karo.<br>3. Project settings &gt; Web app (&lt;/&gt;) add karo aur <code>firebaseConfig</code> copy karo.<br>4. Is file mein <code>PASTE_...</code> wali jagah woh values daalo.<br>5. Authentication &gt; Settings &gt; Authorized domains mein apni website ka domain add karo.";
+  btn.hidden = true; setup.hidden = false;
+  setup.innerHTML = "<b>Firebase setup baaki hai.</b><br>File ke upar <code>firebaseConfig</code> mein apni values daalo.";
 } else {
-  const auth = getAuth(initializeApp(firebaseConfig));
+  const fb = initializeApp(firebaseConfig), auth = getAuth(fb), db = getFirestore(fb);
   window.__signOut = async () => { try{ await signOut(auth); }catch(e){} location.reload(); };
-  onAuthStateChanged(auth, user => {
-    if(user) startApp(user);
-    else { gate.hidden = false; btn.disabled = false; txt.textContent = "Continue with Google"; }
+  onAuthStateChanged(auth, async user => {
+    if(!user){ gate.hidden = false; btn.hidden = false; btn.disabled = false; txt.textContent = "Continue with Google"; return; }
+    let p = null, ok = true;
+    try{
+      const s = await getDoc(doc(db, "users", user.uid));
+      p = s.exists() ? s.data() : await askUsername(db, user);
+    }catch(e){ ok = false; }
+    if(ok && p){ initChat(db, { uid: user.uid, username: p.username, photo: user.photoURL || "" }); }
+    startApp(user, p);
   });
   btn.addEventListener("click", async () => {
     err.textContent = ""; btn.disabled = true; txt.textContent = "Please wait...";
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
+    const provider = new GoogleAuthProvider(); provider.setCustomParameters({ prompt: "select_account" });
     try{
       await setPersistence(auth, browserLocalPersistence);
       await signInWithPopup(auth, provider);
@@ -641,14 +832,14 @@ if(!configured){
       if(e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment"){
         try{ await signInWithRedirect(auth, provider); return; }catch(e2){ e = e2; }
       }
-      const m = {
+      const mm = {
         "auth/popup-closed-by-user": "Login window band ho gayi. Dobara try karo.",
         "auth/cancelled-popup-request": "Dobara try karo.",
-        "auth/unauthorized-domain": "Yeh domain Firebase mein authorized nahi hai. Authentication > Settings > Authorized domains mein add karo.",
+        "auth/unauthorized-domain": "Yeh domain Firebase mein authorized nahi hai.",
         "auth/operation-not-allowed": "Firebase mein Google sign-in enable nahi hai.",
         "auth/network-request-failed": "Internet check karo aur dobara try karo."
       };
-      err.textContent = m[e.code] || ("Login nahi ho paya (" + (e.code || "error") + ").");
+      err.textContent = mm[e.code] || ("Login nahi ho paya (" + (e.code || "error") + ").");
       btn.disabled = false; txt.textContent = "Continue with Google";
     }
   });
