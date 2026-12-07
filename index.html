@@ -574,7 +574,7 @@ function showStory(){clearTimeout(sv.t);const i=sv.l[sv.idx];if(!i){closeStory()
  $("#layer").innerHTML=`<div class="sv" data-act="svtap"><img src="${img(i)}" alt=""><div class="svshade"></div><div class="svbars">${sv.l.map((_,n)=>`<i class="${n<sv.idx?"done":n==sv.idx?"run":""}"></i>`).join("")}</div><div class="svtop">${av()}<b>${esc(i.name)}</b><button data-act="svx" aria-label="Close" style="margin-left:auto;font-size:24px;padding:4px 8px">✕</button></div><div class="svb">${meta(i)}<div class="btns"><button class="btn pri" data-act="svwatch" data-id="${i.id}">${kd(i)=="anime"?"Watch now":"Read now"}</button><button class="btn" data-act="svopen" data-id="${i.id}">Details</button></div></div></div>`;
  sv.t=setTimeout(()=>{if(document.querySelector(".sv")){sv.idx++;showStory()}},4500)}
 function burst(m){m.insertAdjacentHTML("beforeend",`<svg class="burst" viewBox="0 0 24 24">${I.heart}</svg>`);setTimeout(()=>m.querySelector(".burst")?.remove(),800)}
-function settingsSheet(){sheet(`<div class="sh"><h2>Settings</h2><div class="lab">Background</div><div class="grp"><label class="big" style="cursor:pointer">Background photo<input type="file" accept="image/*" data-bg hidden></label><button class="big" data-act="resetbg">Reset background</button></div><div class="lab">Photo dullness <b id="dv">${theme.dull}%</b></div><input type="range" class="rng" id="dull" min="0" max="90" value="${theme.dull}"><div class="lab">Account</div><div class="grp"><div class="big" style="cursor:default">${esc((window.__USER&&(window.__USER.username?"@"+window.__USER.username:(window.__USER.email||window.__USER.name)))||"Signed in")}</div><button class="big" data-act="signout" style="color:#ff8fa3">Sign out</button></div><div class="lab">Activity</div><div class="grp"><button class="big" data-act="hist">Watch history</button></div>${window.__ADMIN?`<div class="lab">Author</div><div class="grp"><button class="big" data-act="export">Export backup</button></div>`:""}</div>`)}
+function settingsSheet(){sheet(`<div class="sh"><h2>Settings</h2><div class="lab">Background</div><div class="grp"><label class="big" style="cursor:pointer">Background photo<input type="file" accept="image/*" data-bg hidden></label><button class="big" data-act="resetbg">Reset background</button></div><div class="lab">Photo dullness <b id="dv">${theme.dull}%</b></div><input type="range" class="rng" id="dull" min="0" max="90" value="${theme.dull}"><div class="lab">Account</div><div class="grp"><div class="big" style="cursor:default">${esc((window.__USER&&(window.__USER.username?"@"+window.__USER.username:(window.__USER.email||window.__USER.name)))||"Signed in")}</div><button class="big" data-act="signout" style="color:#ff8fa3">Sign out</button></div><div class="lab">Activity</div><div class="grp"><button class="big" data-act="hist">Watch history</button></div>${window.__ADMIN?`<div class="lab">Author</div><div class="grp"><button class="big" data-act="export">Export backup</button></div>`:""}${window.__MANAGE?`<div class="lab">Authors</div><div class="grp"><input class="in" id="aun" placeholder="@username" autocapitalize="none" style="margin:6px 0">${window.__OWNER?`<select class="in" id="aur" style="margin-bottom:6px"><option value="author">Author (upload kar sakta hai)</option><option value="admin">Admin (upload + author bana sakta hai)</option></select>`:""}<button class="big" data-act="addauth">Add author</button><button class="big" data-act="listauth">See / remove authors</button></div>`:""}</div>`)}
 function profForm(){pdraft={...prof};sheet(`<div class="sh"><h2>Edit profile</h2><label class="avup" id="avp"><input type="file" accept="image/*" data-av>${pdraft.avatar?`<img src="${pdraft.avatar}" alt="">`:`<span>Add photo</span>`}</label><div class="lab">Name</div><input class="in" id="pn" value="${esc(pdraft.name)}"><div class="lab">Bio</div><input class="in" id="pb" value="${esc(pdraft.bio)}" placeholder="Your anime mood"><div class="act"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="saveprof">Save</button></div></div>`)}
 function appSheet(){sheet(`<div class="sh"><h2>Add an app</h2><div class="lab">Pick one</div><div class="apps">${CAT.map((c,n)=>`<button class="app" data-act="pickapp" data-v="${n}">${logo(c[0],c[2],c[4],c[5])}<b>${c[0]}</b></button>`).join("")}</div><div class="lab">Or add your own</div><input class="in" id="an" placeholder="App name"><input class="in" id="au" placeholder="Link, e.g. t.me/yourchannel" style="margin-top:8px"><div class="act"><button class="btn pri" data-act="saveapp">Add app</button></div></div>`)}
 function pack(f,w){return new Promise(res=>{const r=new FileReader;r.onload=()=>{const m=new Image;m.onload=()=>{const s=Math.min(1,w/m.width),c=document.createElement("canvas");c.width=m.width*s;c.height=m.height*s;c.getContext("2d").drawImage(m,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82))};m.onerror=()=>res(r.result);m.src=r.result};r.readAsDataURL(f)})}
@@ -591,6 +591,7 @@ document.addEventListener("change",async e=>{const t=e.target;
 document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){const n=Date.now();if(n-lastTap<340){const b=document.querySelector(`.post [data-act="like"][data-id="${m.dataset.pid}"]`);if(b&&!b.classList.contains("on"))b.click();burst(m);navigator.vibrate?.(12)}lastTap=n;return}
  const a=e.target.closest("[data-act]");
  if(a){const d=a.dataset,act=d.act,cur=$("#layer").dataset.id;
+  if(!window.__MANAGE&&["addauth","listauth","rmauth"].includes(act))return;
   if(!window.__ADMIN&&["new","newst","edit","del","save","reset","export"].includes(act)){toast("Sirf author yeh kar sakta hai");return}
   if(act=="close"&&a.classList.contains("ov")&&e.target!==a)return;
   if(act=="go"){view=d.v;close();render();scrollTo(0,0)}
@@ -644,6 +645,9 @@ document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){con
   else if(act=="resetbg"){theme.bg="";saveBg();applyTheme();render();toast("Background reset")}
   else if(act=="settings"){settingsSheet()}
   else if(act=="chat"){window.__openChat?window.__openChat():toast("Chat abhi setup nahi hai")}
+  else if(act=="addauth"){const n=($("#aun").value||"").trim().toLowerCase().replace(/^@/,"");if(n)window.__authors.add(n,$("#aur")?.value||"author")}
+  else if(act=="listauth"){window.__authors.list().then(L=>sheet(`<div class="sh"><h2>Authors</h2>${L.length?L.map(a=>`<div class="big" style="display:flex;justify-content:space-between;align-items:center">@${esc(a.username||a.uid)} · ${esc(a.role||"author")}${window.__OWNER||a.role!="admin"?`<button class="btn del" data-act="rmauth" data-id="${a.uid}">Remove</button>`:""}</div>`).join(""):`<p style="color:var(--mut)">Abhi koi username-author nahi hai.</p>`}</div>`))}
+  else if(act=="rmauth"){window.__authors.remove(d.id).then(()=>{toast("Author hata diya");close()})}
   else if(act=="hist")histSheet();
   else if(act=="hopen")detail(d.id);
   else if(act=="ishare"){const i=get(d.id);if(i)shareItem(i)}
@@ -678,6 +682,7 @@ const gate = document.getElementById("gate"), btn = document.getElementById("gbt
       setup = document.getElementById("gsetup");
 let started = false;
 const OWNER = "solo66725@gmail.com";
+const ADMINS = ["rohitmerr679@gmail.com"];
 const E = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function startApp(user, p){
@@ -865,7 +870,21 @@ if(!configured){
       const s = await getDoc(doc(db, "users", user.uid));
       p = s.exists() ? s.data() : await askUsername(db, user);
     }catch(e){ ok = false; }
-    const admin = (user.email || "").toLowerCase() === OWNER;
+    const em = (user.email || "").toLowerCase();
+    let role = em === OWNER ? "owner" : ADMINS.includes(em) ? "admin" : null;
+    if(!role){ try{ const s = await getDoc(doc(db, "authors", user.uid)); if(s.exists()) role = s.data().role || "author"; }catch(e){} }
+    const admin = !!role;
+    window.__ROLE = role; window.__OWNER = role === "owner"; window.__MANAGE = role === "owner" || role === "admin";
+    window.__authors = {
+      add: async (n, r) => { try{ const u = await getDoc(doc(db, "usernames", n));
+        if(!u.exists()) return window.toast && toast("Yeh username nahi mila");
+        if(u.data().uid === user.uid) return window.toast && toast("Yeh to tum ho");
+        const rl = window.__OWNER && r === "admin" ? "admin" : "author";
+        await setDoc(doc(db, "authors", u.data().uid), { username: n, role: rl, t: Date.now() });
+        window.toast && toast("@" + n + " ab " + rl + " hai"); }catch(e){ window.toast && toast("Nahi hua (" + (e.code || "error") + ")"); } },
+      list: async () => (await getDocs(collection(db, "authors"))).docs.map(d => ({ uid: d.id, ...d.data() })),
+      remove: async uid => { await deleteDoc(doc(db, "authors", uid)); }
+    };
     window.__ADMIN = admin; document.body.classList.add(admin ? "admin" : "user");
     window.__CAT = await loadData(db, user, admin);
     if(ok && p){ initChat(db, { uid: user.uid, username: p.username, photo: user.photoURL || "" }); }
