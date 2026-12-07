@@ -416,6 +416,7 @@ body{max-width:none!important;margin:0!important;padding:0 0 48px 240px!importan
 .ch-n{color:#ff8fa3;font-size:13px;text-align:center;padding:4px;min-height:4px}
 #ustep input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #ffffff22;background:#151a30;color:#eef1fa;font:inherit;font-size:16px;outline:0;margin-bottom:12px;text-align:center}
 #ustep input:focus{border-color:#a9d6f5}
+body.user [data-act="new"],body.user [data-act="newst"],body.user [data-act="edit"],body.user [data-act="del"],body.user .add,body.user .hl:has([data-act="newst"]),body.user .hl[data-act="newst"]{display:none!important}
 </style></head><body>
 <div id="bg"></div><div id="app"></div><div id="layer"></div>
 
@@ -453,11 +454,11 @@ const CAT=[
 ["Chrome","https://www.google.com","#ffffff","com.android.chrome","googlechrome","4285f4"]];
 const mkApp=(n,u,c,pkg,slug,lc,x)=>({id:"a"+Date.now()+Math.random().toString(36).slice(2,6),name:n,url:u,color:c,pkg,slug,lc:lc||"ffffff",x});
 function lj(k,d){try{const r=JSON.parse(localStorage.getItem(KEY+k));if(r)return r}catch(e){}return d}
-let items=load(),view="home",q="",flt="all",draft=null,heroT=null,ptab="done",appEdit=false,pdraft=null,kf="all";
+let items=window.__CAT||[],view="home",q="",flt="all",draft=null,heroT=null,ptab="done",appEdit=false,pdraft=null,kf="all";
 let prof=lj("-prof",{name:(window.__USER&&window.__USER.name)||"Otaku",bio:"One more episode, I promise.",avatar:(window.__USER&&window.__USER.photo)||""}),apps=lj("-apps",CAT.slice(0,4).map(c=>mkApp(...c)));
 apps=apps.map(a=>{const c=CAT.find(x=>x[0]==a.name);return c?{...mkApp(c[0],c[1],c[2],c[3],c[4],c[5],c[6]),id:a.id}:a});
 let posts=lj("-posts",null)||seedPosts();const saveS=()=>{try{localStorage.setItem(KEY+"-posts",JSON.stringify(posts))}catch(e){toast("Storage is full. Export a backup first.")}};
-function seedPosts(){const t=Date.now();return[{id:"p1",itemId:"s0",text:"Frieren's quiet moments hit different at 2am.",img:"",ts:t-18e6,likes:31,liked:false},{id:"p2",itemId:"s1",text:"Finished Your Name again. Still crying.",img:"",ts:t-108e6,likes:58,liked:false}]}
+function seedPosts(){return[]}
 const THEMES={
 powder:{n:"Powder",a:"#a9d6f5",b:"#f7bad3",bg:"radial-gradient(90% 50% at 0% 0%,#3b6fb066,transparent 65%),radial-gradient(80% 50% at 100% 35%,#d9739d44,transparent 65%),linear-gradient(180deg,#0d1020,#12163a 55%,#1b1438)"},
 sakura:{n:"Sakura",a:"#f7bad3",b:"#ffd0a8",bg:"radial-gradient(90% 50% at 100% 0%,#f08ab466,transparent 65%),radial-gradient(80% 50% at 0% 40%,#ffb77e33,transparent 65%),linear-gradient(180deg,#1a0f1e,#2a1230 60%,#1d1030)"},
@@ -484,7 +485,7 @@ function demo(){const t=Date.now(),L=[
 return L.map(([name,status,rating,tag,year,kind],i)=>({id:"d"+i,kind:kind||"anime",name,status,rating,tag,year:String(year),fav:false,links:[],poster:"",banner:"",...(status=="done"?{doneAt:t-i*7e8}:{})}))}
 function seed(){return seed0().concat(demo())}
 function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY))}catch(e){}const flag=KEY+"-demo2";let done=false;try{done=!!localStorage.getItem(flag)}catch(e){}if(!Array.isArray(r)){try{localStorage.setItem(flag,"1")}catch(e){}return seed()}if(!done){const ids=new Set(r.map(i=>i.id));r=r.concat(demo().filter(d=>!ids.has(d.id)));try{localStorage.setItem(flag,"1");localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}}return r}
-let _st;function save(){clearTimeout(_st);_st=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast("Storage is full. Export a backup first.")}},250)}addEventListener("pagehide",()=>{clearTimeout(_st);try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}})
+let _st;function save(){clearTimeout(_st);_st=setTimeout(()=>window.__persist&&window.__persist(items),300)}
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
 const cache={};
 const PAL=[["#7ec8f7","#f8c3dd","#ffffff","#34407a","#1b2050"],["#ff8a5c","#ffd08a","#fff4d6","#5b2a63","#2c1440"],["#6be0c3","#3b82f6","#e6fff8","#16335e","#0b1a38"],["#c4a1ff","#ff9fd2","#ffffff","#45307e","#231552"],["#1b2a6b","#5d3a9b","#ffe9a8","#14123a","#0a0820"],["#ffd36e","#ff7a7a","#fffbe6","#7a2f4f","#3a1530"],["#9be15d","#00cfae","#ffffff","#14604a","#0a3328"],["#ff6b9a","#ffb199","#ffffff","#6b2350","#33102c"]];
@@ -534,8 +535,8 @@ const close=()=>{$("#layer").innerHTML=""};
 const get=id=>items.find(i=>i.id==id);
 const stars=(r,a)=>`<div class="stars">${[1,2,3,4,5].map(n=>`<button data-act="${a}" data-n="${n}" class="${n<=r?"on":""}">★</button>`).join("")}</div>`;
 const chips=(s,a)=>`<div class="chips" style="padding:0">${Object.entries(ST).map(([k,l])=>`<button class="f ${s==k?"on":""}" data-act="${a}" data-v="${k}">${l}</button>`).join("")}</div>`;
-function detail(id){const i=get(id);if(!i)return;sheet(`<div class="sh-img"><img src="${img(i,1)}" alt=""></div><div class="sh"><h2>${esc(i.name)}</h2>${meta(i)}${isC(i)?"":`<div class="lab">Status</div>${chips(i.status,"st")}`}<div class="lab">Your rating</div>${stars(i.rating,"rt")}${isC(i)?"":`<div class="lab">${kd(i)=="anime"?"Where to watch":"Where to read"}</div>${links(i)}`}<div class="act"><button class="btn" data-act="fav" data-id="${i.id}">${i.fav?"♥ Saved":"♡ Favourite"}</button><button class="btn" data-act="edit" data-id="${i.id}">Edit</button><button class="btn" data-act="dl" data-id="${i.id}">Save poster</button><button class="btn del" data-act="del" data-id="${i.id}">Delete</button></div></div>`);$("#layer").dataset.id=id}
-const links=i=>i.links.length?i.links.map(l=>`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${/t\.me|telegram/i.test(l.url)?"✈️":"🔗"}</span>${esc(l.label)}</a>`).join(""):`<p style="color:var(--mut);font-size:14px">No links yet. Tap Edit to add a Telegram link.</p>`;
+function detail(id){const i=get(id);if(!i)return;i._t=Date.now();save();sheet(`<div class="sh-img"><img src="${img(i,1)}" alt=""></div><div class="sh"><h2>${esc(i.name)}</h2>${meta(i)}${isC(i)?"":`<div class="lab">Status</div>${chips(i.status,"st")}`}<div class="lab">Your rating</div>${stars(i.rating,"rt")}${isC(i)?"":`<div class="lab">${kd(i)=="anime"?"Where to watch":"Where to read"}</div>${links(i)}`}<div class="act"><button class="btn" data-act="fav" data-id="${i.id}">${i.fav?"♥ Saved":"♡ Favourite"}</button><button class="btn" data-act="edit" data-id="${i.id}">Edit</button><button class="btn" data-act="ishare" data-id="${i.id}">Share</button><button class="btn" data-act="dl" data-id="${i.id}">Save poster</button><button class="btn del" data-act="del" data-id="${i.id}">Delete</button></div></div>`);$("#layer").dataset.id=id}
+const links=i=>i.links.length?i.links.map(l=>`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><span>${/t\.me|telegram/i.test(l.url)?"✈️":"🔗"}</span>${esc(l.label)}</a>`).join(""):`<p style="color:var(--mut);font-size:14px">Links jaldi add honge.</p>`;
 function watch(id){const i=get(id);sheet(`<div class="sh"><h2>${esc(i.name)}</h2><div class="lab">Choose where to watch</div>${links(i)}<div class="act"><button class="btn" data-act="edit" data-id="${i.id}">${i.links.length?"Edit links":"Add a link"}</button></div></div>`)}
 const safe=u=>{u=u.trim();if(!u)return"";if(!/^[a-z][a-z0-9+.-]*:/i.test(u))u="https://"+u;return/^(https?:\/\/|tg:\/\/)/i.test(u)?u.replace(/["'<>\s]/g,encodeURIComponent):""};
 function parseLinks(t){return t.split(/\n+/).map(l=>{l=l.trim();if(!l)return null;const m=l.match(/^(.*?)\s*\|\s*(.+)$/),url=safe(m?m[2]:l);if(!url)return null;let lb=m?m[1]:"";if(!lb)lb=/t\.me|telegram|^tg:/i.test(url)?"Telegram":(()=>{try{return new URL(url).hostname.replace(/^www\./,"")}catch(e){return"Link"}})();return{label:lb,url}}).filter(Boolean)}
@@ -573,10 +574,12 @@ function showStory(){clearTimeout(sv.t);const i=sv.l[sv.idx];if(!i){closeStory()
  $("#layer").innerHTML=`<div class="sv" data-act="svtap"><img src="${img(i)}" alt=""><div class="svshade"></div><div class="svbars">${sv.l.map((_,n)=>`<i class="${n<sv.idx?"done":n==sv.idx?"run":""}"></i>`).join("")}</div><div class="svtop">${av()}<b>${esc(i.name)}</b><button data-act="svx" aria-label="Close" style="margin-left:auto;font-size:24px;padding:4px 8px">✕</button></div><div class="svb">${meta(i)}<div class="btns"><button class="btn pri" data-act="svwatch" data-id="${i.id}">${kd(i)=="anime"?"Watch now":"Read now"}</button><button class="btn" data-act="svopen" data-id="${i.id}">Details</button></div></div></div>`;
  sv.t=setTimeout(()=>{if(document.querySelector(".sv")){sv.idx++;showStory()}},4500)}
 function burst(m){m.insertAdjacentHTML("beforeend",`<svg class="burst" viewBox="0 0 24 24">${I.heart}</svg>`);setTimeout(()=>m.querySelector(".burst")?.remove(),800)}
-function settingsSheet(){sheet(`<div class="sh"><h2>Settings</h2><div class="lab">Background</div><div class="grp"><label class="big" style="cursor:pointer">Background photo<input type="file" accept="image/*" data-bg hidden></label><button class="big" data-act="resetbg">Reset background</button></div><div class="lab">Photo dullness <b id="dv">${theme.dull}%</b></div><input type="range" class="rng" id="dull" min="0" max="90" value="${theme.dull}"><div class="lab">Account</div><div class="grp"><div class="big" style="cursor:default">${esc((window.__USER&&(window.__USER.username?"@"+window.__USER.username:(window.__USER.email||window.__USER.name)))||"Signed in")}</div><button class="big" data-act="signout" style="color:#ff8fa3">Sign out</button></div><div class="lab">Backup</div><div class="grp"><button class="big" data-act="export">Export backup</button><label class="big" style="cursor:pointer">Import backup<input type="file" accept="application/json" data-imp hidden></label><button class="big" data-act="reset" style="color:#ff8fa3">Reset to demo titles</button></div></div>`)}
+function settingsSheet(){sheet(`<div class="sh"><h2>Settings</h2><div class="lab">Background</div><div class="grp"><label class="big" style="cursor:pointer">Background photo<input type="file" accept="image/*" data-bg hidden></label><button class="big" data-act="resetbg">Reset background</button></div><div class="lab">Photo dullness <b id="dv">${theme.dull}%</b></div><input type="range" class="rng" id="dull" min="0" max="90" value="${theme.dull}"><div class="lab">Account</div><div class="grp"><div class="big" style="cursor:default">${esc((window.__USER&&(window.__USER.username?"@"+window.__USER.username:(window.__USER.email||window.__USER.name)))||"Signed in")}</div><button class="big" data-act="signout" style="color:#ff8fa3">Sign out</button></div><div class="lab">Activity</div><div class="grp"><button class="big" data-act="hist">Watch history</button></div>${window.__ADMIN?`<div class="lab">Author</div><div class="grp"><button class="big" data-act="export">Export backup</button></div>`:""}</div>`)}
 function profForm(){pdraft={...prof};sheet(`<div class="sh"><h2>Edit profile</h2><label class="avup" id="avp"><input type="file" accept="image/*" data-av>${pdraft.avatar?`<img src="${pdraft.avatar}" alt="">`:`<span>Add photo</span>`}</label><div class="lab">Name</div><input class="in" id="pn" value="${esc(pdraft.name)}"><div class="lab">Bio</div><input class="in" id="pb" value="${esc(pdraft.bio)}" placeholder="Your anime mood"><div class="act"><button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="saveprof">Save</button></div></div>`)}
 function appSheet(){sheet(`<div class="sh"><h2>Add an app</h2><div class="lab">Pick one</div><div class="apps">${CAT.map((c,n)=>`<button class="app" data-act="pickapp" data-v="${n}">${logo(c[0],c[2],c[4],c[5])}<b>${c[0]}</b></button>`).join("")}</div><div class="lab">Or add your own</div><input class="in" id="an" placeholder="App name"><input class="in" id="au" placeholder="Link, e.g. t.me/yourchannel" style="margin-top:8px"><div class="act"><button class="btn pri" data-act="saveapp">Add app</button></div></div>`)}
 function pack(f,w){return new Promise(res=>{const r=new FileReader;r.onload=()=>{const m=new Image;m.onload=()=>{const s=Math.min(1,w/m.width),c=document.createElement("canvas");c.width=m.width*s;c.height=m.height*s;c.getContext("2d").drawImage(m,0,0,c.width,c.height);res(c.toDataURL("image/jpeg",.82))};m.onerror=()=>res(r.result);m.src=r.result};r.readAsDataURL(f)})}
+function histSheet(){const L=items.filter(i=>i._t).sort((a,b)=>b._t-a._t).slice(0,60);sheet(`<div class="sh"><h2>Watch history</h2>${L.length?L.map(i=>`<button class="lk" data-act="hopen" data-id="${i.id}"><span>🕘</span>${esc(i.name)}<small style="margin-left:auto;color:var(--mut)">${new Date(i._t).toLocaleDateString()}</small></button>`).join(""):`<p style="color:var(--mut)">Abhi koi history nahi hai.</p>`}</div>`)}
+function shareItem(i){const u=location.origin+location.pathname+"#t="+i.id,t=i.name+" - Senpai Shelf";if(navigator.share)navigator.share({title:t,text:t,url:u}).catch(()=>{});else{navigator.clipboard?.writeText(u);toast("Link copy ho gaya")}}
 function dl(url,name){const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove()}
 document.addEventListener("change",async e=>{const t=e.target;
  if(t.dataset.up){const k=t.dataset.up,f=t.files[0];if(!f)return;const v=await pack(f,k=="post"?1000:k=="banner"?1280:700);if(k=="post")pdraftP.img=v;else draft[k]=v;const l=$("#up-"+k);l.querySelector("img")?.remove();l.insertAdjacentHTML("afterbegin",`<img src="${v}">`)}
@@ -588,6 +591,7 @@ document.addEventListener("change",async e=>{const t=e.target;
 document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){const n=Date.now();if(n-lastTap<340){const b=document.querySelector(`.post [data-act="like"][data-id="${m.dataset.pid}"]`);if(b&&!b.classList.contains("on"))b.click();burst(m);navigator.vibrate?.(12)}lastTap=n;return}
  const a=e.target.closest("[data-act]");
  if(a){const d=a.dataset,act=d.act,cur=$("#layer").dataset.id;
+  if(!window.__ADMIN&&["new","newst","edit","del","save","reset","export"].includes(act)){toast("Sirf author yeh kar sakta hai");return}
   if(act=="close"&&a.classList.contains("ov")&&e.target!==a)return;
   if(act=="go"){view=d.v;close();render();scrollTo(0,0)}
   else if(act=="hf"){hf=d.v;render()}
@@ -640,6 +644,9 @@ document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){con
   else if(act=="resetbg"){theme.bg="";saveBg();applyTheme();render();toast("Background reset")}
   else if(act=="settings"){settingsSheet()}
   else if(act=="chat"){window.__openChat?window.__openChat():toast("Chat abhi setup nahi hai")}
+  else if(act=="hist")histSheet();
+  else if(act=="hopen")detail(d.id);
+  else if(act=="ishare"){const i=get(d.id);if(i)shareItem(i)}
   else if(act=="signout"){window.__signOut&&window.__signOut()}
   else if(act=="hl"){kf=d.v;flt="all";view="lib";close();render();scrollTo(0,0)}
   else if(act=="shareprof"){const t=`${prof.name} on Senpai Shelf: ${main().filter(i=>i.status=="done").length} watched`;if(navigator.share)navigator.share({title:"Senpai Shelf",text:t}).catch(()=>{});else{navigator.clipboard?.writeText(t);toast("Copied to clipboard")}}
@@ -647,7 +654,7 @@ document.addEventListener("click",e=>{const m=e.target.closest(".pim");if(m){con
   else if(act=="reset"){if(confirm("Replace everything with the demo titles?")){items=seed();save();close();render();toast("Demo titles restored")}}
   return}
  const c=e.target.closest("[data-id]");if(c&&!e.target.closest("#layer"))detail(c.dataset.id)});
-applyTheme();render();
+applyTheme();render();if(/^#t=/.test(location.hash)){const x=location.hash.slice(3);if(get(x))detail(x)}
 </script>
 <script type="module">
 /* ============ FIREBASE CONFIG ============ */
@@ -664,12 +671,13 @@ const firebaseConfig = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithPopup, signInWithRedirect, GoogleAuthProvider, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, query, where, orderBy, limitToLast, limit, startAt, endAt, onSnapshot, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, query, where, orderBy, limitToLast, limit, startAt, endAt, onSnapshot, addDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const gate = document.getElementById("gate"), btn = document.getElementById("gbtn"),
       txt = document.getElementById("gtxt"), err = document.getElementById("gerr"),
       setup = document.getElementById("gsetup");
 let started = false;
+const OWNER = "solo66725@gmail.com";
 const E = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function startApp(user, p){
@@ -681,6 +689,44 @@ function startApp(user, p){
   document.body.appendChild(s);
   gate.hidden = true;
 }
+
+
+/* ---------- shared catalog ---------- */
+const CATF = ["id", "kind", "name", "tag", "year", "links", "poster", "banner", "doneAt"];
+async function loadData(db, user, admin){
+  const synced = {}, mine = {};
+  let cat = [], mm = {};
+  try{
+    const [c, m] = await Promise.all([getDocs(collection(db, "anime")), getDocs(collection(db, "users", user.uid, "mine"))]);
+    cat = c.docs.map(d => ({ ...d.data(), id: d.id }));
+    m.docs.forEach(d => mm[d.id] = d.data());
+    cat.forEach(i => synced[i.id] = JSON.stringify(pick(i)));
+    if(admin && !cat.length){
+      try{ const old = JSON.parse(localStorage.getItem("senpai-shelf-v1@" + user.uid) || "null") || [];
+        cat = old.filter(i => /^n\d/.test(i.id)).map(i => ({ ...i })); }catch(e){}
+    }
+  }catch(e){ window.__DATAERR = e.code || "error"; }
+  const num = i => parseInt(String(i.id).slice(1)) || 0;
+  const items = cat.map(c => { const m = mm[c.id] || {};
+    const o = { ...c, links: c.links || [], poster: c.poster || "", banner: c.banner || "", rating: m.rt || 0, fav: !!m.fav, status: m.st || "plan", _t: m.t || 0 };
+    mine[c.id] = JSON.stringify(my(o)); return o; }).sort((a, b) => num(b) - num(a));
+  window.__persist = async list => {
+    try{
+      if(admin){
+        const ids = new Set(list.map(i => i.id));
+        for(const i of list){ const d = pick(i), s = JSON.stringify(d);
+          if(synced[i.id] !== s){ if(s.length > 950000){ window.toast && toast("Photo bahut badi hai, chhoti use karo"); continue; }
+            await setDoc(doc(db, "anime", i.id), d); synced[i.id] = s; } }
+        for(const id of Object.keys(synced)) if(!ids.has(id)){ await deleteDoc(doc(db, "anime", id)); delete synced[id]; }
+      }
+      for(const i of list){ const m = my(i), s = JSON.stringify(m);
+        if(mine[i.id] !== s){ await setDoc(doc(db, "users", user.uid, "mine", i.id), m); mine[i.id] = s; } }
+    }catch(e){ window.toast && toast("Save nahi hua (" + (e.code || "error") + ")"); }
+  };
+  return items;
+}
+const pick = i => { const d = {}; CATF.forEach(k => d[k] = i[k] ?? (k === "links" ? [] : "")); return d; };
+const my = i => ({ rt: i.rating || 0, fav: !!i.fav, st: i.status || "plan", t: i._t || 0 });
 
 /* ---------- username ---------- */
 function askUsername(db, user){
@@ -819,8 +865,13 @@ if(!configured){
       const s = await getDoc(doc(db, "users", user.uid));
       p = s.exists() ? s.data() : await askUsername(db, user);
     }catch(e){ ok = false; }
+    const admin = (user.email || "").toLowerCase() === OWNER;
+    window.__ADMIN = admin; document.body.classList.add(admin ? "admin" : "user");
+    window.__CAT = await loadData(db, user, admin);
     if(ok && p){ initChat(db, { uid: user.uid, username: p.username, photo: user.photoURL || "" }); }
     startApp(user, p);
+    if(window.__DATAERR) setTimeout(() => window.toast && toast("Catalog load nahi hua. Firestore rules check karo."), 800);
+    if(admin && window.__CAT.length) window.__persist(window.__CAT);
   });
   btn.addEventListener("click", async () => {
     err.textContent = ""; btn.disabled = true; txt.textContent = "Please wait...";
